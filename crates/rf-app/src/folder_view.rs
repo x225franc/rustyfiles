@@ -3543,7 +3543,14 @@ impl FolderView {
         });
         let is_thumb = icons::has_thumbnail(e);
         let (visual, drawn_px): (AnyElement, Pixels) = match thumb {
-            Some(im) => (img(im).size(visual_px).object_fit(ObjectFit::Contain).when(is_thumb, |i| i.rounded(px(4.))).into_any_element(), visual_px),
+            Some(im) => {
+                // The picture's own proportions, fitted to the square box by hand: a portrait picture (a phone's video) kept the box's
+                // width and took its height from its proportions, out of the tile, whatever `ObjectFit::Contain` was asked for.
+                let size = im.size(0);
+                let (iw, ih) = ((size.width.0 as f32).max(1.0), (size.height.0 as f32).max(1.0));
+                let (fw, fh) = if iw >= ih { (visual_px, visual_px * (ih / iw)) } else { (visual_px * (iw / ih), visual_px) };
+                (img(im).w(fw).h(fh).flex_shrink_0().object_fit(ObjectFit::Contain).when(is_thumb, |i| i.rounded(px(4.))).into_any_element(), visual_px)
+            }
             None => (Icon::new(icons::icon_for(cat)).size(visual_px * 0.6).text_color(theme::kind_color(cat, p.dark)).into_any_element(), visual_px * 0.6),
         };
         let visual = faded(visual, dim, drawn_px);
@@ -3705,8 +3712,40 @@ impl FolderView {
         let tip_folder_size = tip_path.as_ref().and_then(|path| self.known_folder_size(path, on_disk));
         let tip_git = self.git_state_of(ei);
         let item_tips = !crate::fluent_menu::is_open(cx) && !self.native_menu && !self.pointer_away && cx.global::<crate::settings::Settings>().item_hover_details;
+        // Settings → "Show checkboxes when selecting items": the tiles and cards have it too, in their corner (the details list had it alone)
+        let checkbox = (cx.global::<crate::settings::Settings>().show_checkboxes && style != GridStyle::List).then(|| {
+            div()
+                .id(("gchk", vi))
+                .absolute()
+                .top(px(6.))
+                .left(px(6.))
+                .size(px(18.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded(px(4.))
+                .border_1()
+                .when(selected, |d| d.bg(p.accent).border_color(p.accent))
+                .when(!selected, |d| d.bg(p.card_bg).border_color(p.text_tertiary).invisible().group_hover("cellgrp", |s| s.visible()))
+                .when(selected, |d| d.child(Icon::new(L::Check).size(px(12.)).text_color(p.accent_text)))
+                .on_mouse_down(
+                    MouseButton::Left,
+                    cx.listener(move |this, _: &MouseDownEvent, _, cx| {
+                        cx.stop_propagation();
+                        let Some(&ei) = this.visible.get(vi) else { return };
+                        if !this.selected.remove(&ei) {
+                            this.selected.insert(ei);
+                        }
+                        this.cursor = Some(vi);
+                        this.anchor = Some(vi);
+                        cx.notify();
+                    }),
+                )
+        });
         let cell = base
             .id(("cell", vi))
+            .relative()
+            .group("cellgrp")
             .w(tile_w)
             .h(row_h - px(4.))
             .rounded(theme::RADIUS)
@@ -3736,7 +3775,8 @@ impl FolderView {
             .on_hover(cx.listener(move |this, on: &bool, _, cx| {
                 let sliced = part.is_some();
                 this.cell_hover(vi, *on, sliced, hover_select, cx);
-            }));
+            }))
+            .children(checkbox);
         Some(cell)
     }
 
@@ -6215,8 +6255,19 @@ impl FolderView {
             );
         }
 
-        let mut drive_grid = div().grid().grid_cols(tile_cols(avail, 240., 340., 12.)).gap_3();
+        // (the cards of each group: with the groups off they are all in the first)
+        let split_drives = cx.global::<crate::settings::Settings>().home_split_drives;
+        let mut drive_cards: [Vec<AnyElement>; 3] = Default::default();
         for (i, d) in drives.into_iter().enumerate() {
+            let slot = if !split_drives {
+                0
+            } else {
+                match d.kind {
+                    rf_win::DriveKind::Removable | rf_win::DriveKind::Optical => 1,
+                    rf_win::DriveKind::Network => 2,
+                    _ => 0,
+                }
+            };
             let root = d.root.clone();
             let usage_root = d.root.clone();
             let shell_icon = if windows_file_explorer_theme {
@@ -6229,7 +6280,7 @@ impl FolderView {
             let frac = d.used_fraction();
             let bar_color = if frac > 0.9 { p.danger } else { p.accent };
             let menu_root = root.clone();
-            drive_grid = drive_grid.child(
+            drive_cards[slot].push(
                 card(("drive", i).into())
                     .child(
                         h_flex()
@@ -6280,8 +6331,26 @@ impl FolderView {
                             cx.stop_propagation();
                             cx.emit(FolderEvent::SidebarMenu(menu_root.clone()));
                         }),
-                    ),
+                    )
+                    .into_any_element(),
             );
+        }
+        let mut drive_sections: Vec<AnyElement> = Vec::new();
+        if shown("drives") {
+            let [local, removable, network_drives] = drive_cards;
+            let groups: [(&str, &'static str, Vec<AnyElement>); 3] = if split_drives {
+                [("drives_local", t!("Yerel diskler"), local), ("drives_removable", t!("Çıkarılabilir sürücüler"), removable), ("drives_network", t!("Ağ sürücüleri"), network_drives)]
+            } else {
+                [("drives", t!("Sürücüler"), local), ("drives_removable", "", removable), ("drives_network", "", network_drives)]
+            };
+            for (key, title, cards) in groups {
+                if cards.is_empty() || !shown(key) {
+                    continue;
+                }
+                drive_sections.push(
+                    v_flex().gap_4().child(section(title)).child(div().grid().grid_cols(tile_cols(avail, 240., 340., 12.)).gap_3().children(cards)).into_any_element(),
+                );
+            }
         }
 
         // phones and cameras (not drives): none connected = no group at all
@@ -6522,7 +6591,7 @@ impl FolderView {
                     .p_6()
                     .gap_4()
                     .when(shown("quick"), |d| d.child(section(t!("Hızlı Erişim"))).child(pinned_grid).child(div().h_2()))
-                    .when(shown("drives"), |d| d.child(section(t!("Sürücüler"))).child(drive_grid))
+                    .children(drive_sections)
                     .when(has_devices, |d| d.child(div().h_2()).child(section(t!("Cihazlar"))).child(device_grid))
                     .when(has_network, |d| d.child(div().h_2()).child(section(t!("Ağ konumları"))).child(network_grid))
                     .when(has_tags, |d| d.child(div().h_2()).child(section(t!("Etiketler"))).child(tag_grid))

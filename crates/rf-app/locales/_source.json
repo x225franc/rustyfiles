@@ -13878,5 +13878,167 @@
   "key": "Dock'taki bir uygulamanın üzerine gelince açılan pencere önizlemeleri.",
   "tr": "Dock'taki bir uygulamanın üzerine gelince açılan pencere önizlemeleri.",
   "en": "The window previews that open when the pointer rests on an app in the Dock."
+ },
+ {
+  "id": "a6ae0e02",
+  "key": "Her zaman klasik Windows menüsü",
+  "tr": "Her zaman klasik Windows menüsü",
+  "en": "Always the classic Windows menu"
+ },
+ {
+  "id": "757d6e7d",
+  "key": "Klasörleri başka bir program açıyor",
+  "tr": "Klasörleri başka bir program açıyor",
+  "en": "Another program opens folders"
+ },
+ {
+  "id": "83ecca07",
+  "key": "{program} klasörleri açan program olarak kayıtlı: Windows klasörleri onunla açar, rustyfiles'ın varsayılan dosya yöneticisi ayarı geçerli olmaz.",
+  "tr": "{program} klasörleri açan program olarak kayıtlı: Windows klasörleri onunla açar, rustyfiles'ın varsayılan dosya yöneticisi ayarı geçerli olmaz.",
+  "en": "{program} is registered as the program that opens folders: Windows opens them with it, and rustyfiles' default file manager setting has no effect."
+ },
+ {
+  "id": "d6e6d0df",
+  "key": "Bu program artık bulunamıyor, bu yüzden klasörler açılmıyor olabilir (\"Uygulama bulunamadı\").",
+  "tr": "Bu program artık bulunamıyor, bu yüzden klasörler açılmıyor olabilir (\"Uygulama bulunamadı\").",
+  "en": "That program can't be found anymore, so folders may not open at all (\"Application not found\")."
+ },
+ {
+  "id": "479d7896",
+  "key": "Yine de rustyfiles kullansın",
+  "tr": "Yine de rustyfiles kullansın",
+  "en": "Use rustyfiles anyway"
+ },
+ {
+  "id": "01e543e3",
+  "key": "Etiketi kaldır",
+  "tr": "Etiketi kaldır",
+  "en": "Remove tag"
+ },
+ {
+  "id": "b1f5924f",
+  "key": "Seç",
+  "tr": "Seç",
+  "en": "Select"
+ },
+ {
+  "id": "1d37501f",
+  "key": "Klasöre çıkar",
+  "tr": "Klasöre çıkar",
+  "en": "Extract to a folder"
+ },
+ {
+  "id": "bee02e0f",
+  "key": "Çıkar'a tıklayınca",
+  "tr": "Çıkar'a tıklayınca",
+  "en": "Clicking Extract"
+ },
+ {
+  "id": "bebe4aea",
+  "key": "Sağ tık menüsünde Çıkar'a tıklamak arşivi bu şekilde hemen çıkarır; diğer seçenekler üzerine gelince açılır",
+  "tr": "Sağ tık menüsünde Çıkar'a tıklamak arşivi bu şekilde hemen çıkarır; diğer seçenekler üzerine gelince açılır",
+  "en": "A click on Extract in the right-click menu extracts the archive this way at once; the other ways open when you hover over it"
+ },
+ {
+  "id": "7b8096c3",
+  "key": "Sağ tık, rustyfiles'ın menüsü yerine Windows'un klasik menüsünü açar (Shift+sağ tıkın açtığı)",
+  "tr": "Sağ tık, rustyfiles'ın menüsü yerine Windows'un klasik menüsünü açar (Shift+sağ tıkın açtığı)",
+  "en": "A right click opens Windows' classic menu (the one Shift+right-click opens) instead of rustyfiles' menu"
+ },
+ {
+  "id": "81f4232c",
+  "key": "Masaüstündeyken Dock'u gizle",
+  "tr": "Masaüstündeyken Dock'u gizle",
+  "en": "Hide the dock on the desktop"
+ },
+ {
+  "id": "bf830177",
+  "key": "Dock boyu",
+  "tr": "Dock boyu",
+  "en": "Dock height"
+ },
+ {
+  "id": "f35a633f",
+  "key": "Otomatik: ekranda büyütülmüş bir pencere varken orta ada yan adalar kadar inceleşir ve pencere o kadar yer kazanır. Büyük ve Kompakt: Dock pencerelere bakmadan hep o boyda kalır. Her üçünde de fareyi yaklaştırınca simgeler büyür.",
+  "tr": "Otomatik: ekranda büyütülmüş bir pencere varken orta ada yan adalar kadar inceleşir ve pencere o kadar yer kazanır. Büyük ve Kompakt: Dock pencerelere bakmadan hep o boyda kalır. Her üçünde de fareyi yaklaştırınca simgeler büyür.",
+  "en": "Automatic: while a maximized window is on the screen the middle island becomes as thin as the side islands and the window gains that room. Large and Compact: the dock always keeps that height, whatever the windows do. In all three the icons grow when the pointer comes near."
+ },
+ {
+  "id": "a08d9476",
+  "key": "Kompakt",
+  "tr": "Kompakt",
+  "en": "Compact"
+ },
+ {
+  "id": "ca886ee3",
+  "key": "Klasik Başlat menüsü",
+  "tr": "Klasik Başlat menüsü",
+  "en": "Classic Start menu"
+ },
+ {
+  "id": "95df0f3f",
+  "key": "Başlat paneli, sabitlenmiş uygulamaları solda bir liste, Belgeler, Resimler, Bu bilgisayar, Denetim Masası gibi konumları sağda gösteren klasik bir menü olarak açılır. Kapalıyken simge ızgarası görünür.",
+  "tr": "Başlat paneli, sabitlenmiş uygulamaları solda bir liste, Belgeler, Resimler, Bu bilgisayar, Denetim Masası gibi konumları sağda gösteren klasik bir menü olarak açılır. Kapalıyken simge ızgarası görünür.",
+  "en": "The Start panel opens as a classic menu: the pinned apps as a list on the left, and places such as Documents, Pictures, This PC and Control Panel on the right. Off: the grid of tiles is shown."
+ },
+ {
+  "id": "3d198f2c",
+  "key": "Windows masaüstünün yerleşimini kopyala",
+  "tr": "Windows masaüstünün yerleşimini kopyala",
+  "en": "Copy the Windows desktop layout"
+ },
+ {
+  "id": "0218bbfd",
+  "key": "rustyfiles masaüstü bir sonraki açılışında, simgelerin Windows masaüstündeki yerlerini yeniden alır; böylece simgeleriniz karışmaz. Windows'un masaüstü kullanılırken bu anahtarı açıp \"Windows'un kendi masaüstünü kullan\"ı kapatın. Kopyalanınca kendiliğinden kapanır; rustyfiles masaüstündeki mevcut yerleşimin yerini alır.",
+  "tr": "rustyfiles masaüstü bir sonraki açılışında, simgelerin Windows masaüstündeki yerlerini yeniden alır; böylece simgeleriniz karışmaz. Windows'un masaüstü kullanılırken bu anahtarı açıp \"Windows'un kendi masaüstünü kullan\"ı kapatın. Kopyalanınca kendiliğinden kapanır; rustyfiles masaüstündeki mevcut yerleşimin yerini alır.",
+  "en": "The next time the rustyfiles desktop starts, it takes the icon positions from the Windows desktop again, so your icons are not mixed up. While Windows' desktop is in use, turn this on and turn off \"Use Windows' own desktop\". It turns itself off once copied, and replaces the layout the rustyfiles desktop has now."
+ },
+ {
+  "id": "7d965929",
+  "key": "Sürücüleri gruplara ayır",
+  "tr": "Sürücüleri gruplara ayır",
+  "en": "Split the drives into groups"
+ },
+ {
+  "id": "c3f0ab9e",
+  "key": "Yerel diskler, çıkarılabilir sürücüler (USB, disk) ve ağ sürücüleri ayrı başlıklar altında gösterilir, Bu bilgisayar'daki gibi.",
+  "tr": "Yerel diskler, çıkarılabilir sürücüler (USB, disk) ve ağ sürücüleri ayrı başlıklar altında gösterilir, Bu bilgisayar'daki gibi.",
+  "en": "Local disks, removable drives (USB, discs) and network drives are shown under their own headings, as in This PC."
+ },
+ {
+  "id": "8d5106e6",
+  "key": "Yerel diskler",
+  "tr": "Yerel diskler",
+  "en": "Local disks"
+ },
+ {
+  "id": "3e10ae30",
+  "key": "Çıkarılabilir sürücüler",
+  "tr": "Çıkarılabilir sürücüler",
+  "en": "Removable drives"
+ },
+ {
+  "id": "f6c1940c",
+  "key": "Ağ sürücüleri",
+  "tr": "Ağ sürücüleri",
+  "en": "Network drives"
+ },
+ {
+  "id": "5111fdd3",
+  "key": "Dock arka planı",
+  "tr": "Dock arka planı",
+  "en": "Dock background"
+ },
+ {
+  "id": "44e09a54",
+  "key": "Camın üstüne temanın kendi rengi bir tabaka olarak serilir: hareketli ya da dağınık bir duvar kâğıdında simgeler ve yazılar daha rahat okunur. Adalar ve Başlat, denetim merkezi gibi paneller aynı tabakayı alır. \"Düz arka plan\" bunun son noktasıdır.",
+  "tr": "Camın üstüne temanın kendi rengi bir tabaka olarak serilir: hareketli ya da dağınık bir duvar kâğıdında simgeler ve yazılar daha rahat okunur. Adalar ve Başlat, denetim merkezi gibi paneller aynı tabakayı alır. \"Düz arka plan\" bunun son noktasıdır.",
+  "en": "A layer of the theme's own tone is laid over the glass, so icons and text read better on a busy or moving wallpaper. The islands and the panels (Start, the control centre...) get the same layer. \"Solid background\" is its end point."
+ },
+ {
+  "id": "1c62b99a",
+  "key": "Otomatik gizleme açıkken Dock, ekranı kaplayan büyütülmüş bir pencere yokken (masaüstü, ortada duran küçük pencereler dahil) saklanır; bir pencere büyütülünce ya da imleç alt kenara gelince geri gelir. OLED ekranlarda ekran yanmasını önler.",
+  "tr": "Otomatik gizleme açıkken Dock, ekranı kaplayan büyütülmüş bir pencere yokken (masaüstü, ortada duran küçük pencereler dahil) saklanır; bir pencere büyütülünce ya da imleç alt kenara gelince geri gelir. OLED ekranlarda ekran yanmasını önler.",
+  "en": "With auto-hide on, the dock hides while no maximized window fills the screen (the desktop, even with small windows floating on it) and comes back when a window is maximized or the pointer reaches the bottom edge. It keeps an OLED screen from burn-in."
  }
 ]

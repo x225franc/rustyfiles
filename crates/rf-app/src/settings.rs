@@ -181,6 +181,41 @@ pub enum DockSearch {
 }
 
 /// Settings -> Dock: which dock shows which running app when there is a dock on every monitor.
+/// `Settings::dock_height`: never chosen (a file from before it): the old switch `dock_thin_when_maximized` says.
+pub const DOCK_HEIGHT_UNSET: u8 = 0;
+/// `Settings::dock_height`: the dock follows the windows.
+pub const DOCK_HEIGHT_AUTO: u8 = 3;
+/// `Settings::dock_height`: always the large dock.
+pub const DOCK_HEIGHT_LARGE: u8 = 1;
+/// `Settings::dock_height`: always the compact dock.
+pub const DOCK_HEIGHT_COMPACT: u8 = 2;
+
+impl Settings {
+    /// The thin dock is wanted at all (automatic, or compact for good).
+    pub fn dock_thin_enabled(&self) -> bool {
+        match self.dock_height {
+            DOCK_HEIGHT_COMPACT => true,
+            DOCK_HEIGHT_LARGE => false,
+            DOCK_HEIGHT_AUTO => true,
+            _ => self.dock_thin_when_maximized,
+        }
+    }
+
+    /// The dock is compact whatever the windows do.
+    pub fn dock_thin_forced(&self) -> bool {
+        self.dock_height == DOCK_HEIGHT_COMPACT
+    }
+
+    /// The choice the Dock page shows: a file from before `dock_height` that had the old switch off is the large dock.
+    pub fn dock_height_shown(&self) -> u8 {
+        match self.dock_height {
+            DOCK_HEIGHT_UNSET if !self.dock_thin_when_maximized => DOCK_HEIGHT_LARGE,
+            h @ (DOCK_HEIGHT_LARGE | DOCK_HEIGHT_COMPACT) => h,
+            _ => DOCK_HEIGHT_AUTO,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum DockAppsWhere {
@@ -557,6 +592,9 @@ pub struct Settings {
     /// Sections of the Home page that are hidden: "quick", "drives", "devices", "tags",
     /// "network", "recent".
     pub home_hidden: Vec<String>,
+    /// The Home page's drives are three groups, as in This PC: local disks, removable drives (USB, discs) and network drives (off: one list).
+    /// A group can be hidden on its own with `home_hidden` ("drives_local", "drives_removable", "drives_network").
+    pub home_split_drives: bool,
     /// "Clear" on Home's recent items: only items used after this moment are listed (Windows'
     /// own list of recent items is left alone).
     pub recent_cleared_ms: i64,
@@ -831,6 +869,8 @@ pub struct Settings {
     /// The thumbnail cache's limit in MB (the cache is in memory); `None` = the default, 64 MB, and no key in the file.
     pub thumb_cache_mb: Option<u32>,
     pub show_libraries: bool,
+    /// HyperDownload's row stands with the pinned folders, at the top of the sidebar, instead of above the Recycle Bin.
+    pub hd_pinned_top: bool,
     /// Each drive in the sidebar says how much of it is used, in numbers ("238 GB / 500 GB"), under its bar. Issue 167.
     pub sidebar_drive_space: bool,
     /// A "Klasörler" section in the sidebar: the folder tree (drives and the profile folder as roots). Off by default.
@@ -937,8 +977,16 @@ pub struct Settings {
     /// With auto-hide on: the dock hides only while a window lies where it stands, and comes back up when that window is minimised,
     /// closed or moved away (off: it hides whenever the pointer leaves it). A user on Discord, 2026-11-20.
     pub dock_autohide_windows: bool,
+    /// With auto-hide on: the dock hides while the desktop is bare (no program's window on its monitor) so that it never stays
+    /// still on an OLED screen, and comes back with the first window or when the pointer reaches the edge (off). It wins over
+    /// `dock_autohide_windows`.
+    pub dock_autohide_desktop: bool,
     /// The dock's islands on a solid fill instead of the glass (off; issue 113).
     pub dock_opaque: bool,
+    /// How strongly the dock's islands and panels are veiled, 0 to 100 (0: the glass as it is): a layer of the theme's own tone over the
+    /// glass, so that what is on the dock reads on a busy wallpaper. The Start panel, the control centre and the other panels have it
+    /// too, so that the dock is one look. `dock_opaque` is the same thing at its end: nothing is see-through.
+    pub dock_veil: u8,
     /// The glass's tone follows what is behind it (on): light glass with dark text over a bright page. Off: the theme alone decides,
     /// glass or not (issue 388: "the dark theme randomly resets to light" over a bright window).
     pub dock_adaptive_tone: bool,
@@ -988,9 +1036,16 @@ pub struct Settings {
     /// While a window is maximised on the dock's monitor the middle island drops to the side islands' height, the band it reserves
     /// shrinks with it, and it grows back when the pointer comes near (on; the dock itself is opt-in). Off: the dock of before.
     pub dock_thin_when_maximized: bool,
+    /// Which height the dock's middle island has: 0 = automatic (thin while a window is maximised, as `dock_thin_when_maximized` says),
+    /// 1 = always the large dock, 2 = always the compact (thin) one, which grows under the pointer (and magnifies its icons) as the
+    /// thin dock does. The Dock page writes both fields, so that a file read by an older version still means the same.
+    pub dock_height: u8,
     /// The Start panel shows "Önerilenler" (the documents opened most recently) under the pinned apps (on). Off: the section is not
     /// drawn and the pinned grid takes its room.
     pub dock_start_recommended: bool,
+    /// The Start panel's home page is a classic menu (StartAllBack's kind): the pinned apps as a list at the left, the places (Documents,
+    /// Pictures, This PC, Control Panel...) at the right, "All apps" under the list. Off: the grid of tiles.
+    pub dock_start_classic: bool,
     /// The Start panel grows out of the left island: the island's glass widens upwards into the panel and shrinks back into the island
     /// when it closes (`dock/grow_host.rs`). On by default; off: the panel opens above the island as a window of its own, as it always did.
     pub dock_start_grow: bool,
@@ -1047,6 +1102,9 @@ pub struct Settings {
     /// All four corners of every monitor, black behind them (`rf_core::desktop::corners` for the bottom pixel row). An experiment
     /// the user asked for, to go with the dock's round islands.
     pub desktop_corner_radius: u8,
+    /// A request, taken once: the next time rustyfiles' own desktop starts, it takes the icon positions of Windows' desktop again (as the
+    /// first start does) and clears this. Off by itself afterwards.
+    pub desktop_copy_windows: bool,
 
     // ---- Ferry (sending files to rustyfiles on the network's other devices; Settings -> "Ferry"; crates/rf-nearby and ferry.rs)
     /// Ferry runs in the main process (off by default: it listens on a network port, and Windows' firewall may ask about that).
@@ -1109,6 +1167,7 @@ impl Default for Settings {
             sidebar_hidden: Vec::new(),
             drive_places: Vec::new(),
             home_hidden: Vec::new(),
+            home_split_drives: false,
             recent_cleared_ms: 0,
             search_history: Vec::new(),
             toolbar_hidden: Vec::new(),
@@ -1238,6 +1297,7 @@ impl Default for Settings {
             transfer_progress: TransferProgress::StatusBar,
             thumb_cache_mb: None,
             show_libraries: false,
+            hd_pinned_top: false,
             sidebar_drive_space: false,
             sidebar_tree: false,
             sidebar_tree_follow: true,
@@ -1279,7 +1339,9 @@ impl Default for Settings {
             dock_side_tall: false,
             dock_autohide: false,
             dock_autohide_windows: false,
+            dock_autohide_desktop: false,
             dock_opaque: false,
+            dock_veil: 0,
             dock_adaptive_tone: true,
             dock_performance: false,
             dock_show_desktop: false,
@@ -1301,7 +1363,9 @@ impl Default for Settings {
             dock_hover_previews: true,
             dock_app_menu: true,
             dock_thin_when_maximized: true,
+            dock_height: 0,
             dock_start_recommended: true,
+            dock_start_classic: false,
             // on: the user asked for the Start panel to grow out of the island; the switch on the Dock page turns it off
             dock_start_grow: true,
             dock_size: Default::default(),
@@ -1323,6 +1387,7 @@ impl Default for Settings {
             desktop_icon_control_panel: Default::default(),
             desktop_show_icons: Default::default(),
             desktop_corner_radius: 0,
+            desktop_copy_windows: false,
             ferry_enabled: false,
             ferry_visibility: FerryVisibility::Trusted,
             ferry_name: String::new(),
@@ -1347,6 +1412,12 @@ static ICON_THEME: AtomicU8 = AtomicU8::new(0);
 static ICON_PACK: std::sync::OnceLock<parking_lot::RwLock<String>> = std::sync::OnceLock::new();
 /// The surface value (0..=100) the palette reads on every call, cheaper than the settings struct.
 static HG_SURFACE: AtomicU8 = AtomicU8::new(HG_DEFAULT[4]);
+static DOCK_VEIL: AtomicU8 = AtomicU8::new(0);
+
+/// The dock's veil (`Settings::dock_veil`) as a fraction, in the Dock's process only: the other processes' popups keep their own look.
+pub fn dock_veil() -> f32 {
+    if crate::background::DOCK_PROCESS.load(Ordering::Relaxed) { f32::from(DOCK_VEIL.load(Ordering::Relaxed).min(100)) / 100.0 } else { 0.0 }
+}
 static SOLID: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// The chosen material is one a Windows without materials can still give the MAIN window (Acrylic, HyperGlass): see
 /// [`main_window_only`].
@@ -1689,6 +1760,7 @@ impl Settings {
         ANIM.store(if dock_still { AnimPref::Off as u8 } else { self.animations as u8 }, Ordering::Relaxed);
         // HyperGlass: the engine redraws every glass window once when the look changes, and does nothing for the same look again
         HG_SURFACE.store(self.hg_surface.min(100), Ordering::Relaxed);
+        DOCK_VEIL.store(self.dock_veil.min(100), Ordering::Relaxed);
         rf_win::glass::set_look(self.hyperglass_look());
         rf_win::glass::set_freeze_when_behind(self.hg_freeze_behind);
         gpui_windows::SMOOTH_SCROLL.store(self.smooth_scroll, Ordering::Relaxed);
