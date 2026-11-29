@@ -2046,6 +2046,12 @@ fn edge_held(since: Option<Instant>, now: Instant, wait: Duration) -> bool {
     since.is_some_and(|t| now.duration_since(t) >= wait)
 }
 
+/// Something is on the monitor that makes it more than a desktop: a program's window that fills most of it (maximised or nearly). A
+/// window that floats in the middle of the screen leaves the desktop a desktop, so the dock goes away for it too (OLED).
+fn bare_is_busy(monitor: rf_win::dock::layout::Rect) -> bool {
+    rf_win::dock::covered::window_filling(monitor, 0.8)
+}
+
 /// The pointer's place on the screen in device px.
 fn cursor_px() -> Option<(i32, i32)> {
     let mut p = windows::Win32::Foundation::POINT::default();
@@ -2065,6 +2071,7 @@ fn autohide_step(cx: &mut App) -> bool {
     let for_windows = cx.try_global::<Settings>().is_some_and(|s| s.dock_autohide_windows);
     let after = cx.try_global::<Settings>().map_or(AUTOHIDE_AFTER, |s| Duration::from_millis(u64::from(s.dock_autohide_delay) * 100));
     let reveal_after = Duration::from_millis(cx.try_global::<Settings>().map_or(0, |s| s.dock_reveal_delay as u64 * 10));
+    let on_desktop = cx.try_global::<Settings>().is_some_and(|s| s.dock_autohide_desktop);
     let looks: Vec<(MonId, rf_win::dock::layout::Rect, i32, bool)> = host
         .docks
         .iter()
@@ -2076,10 +2083,17 @@ fn autohide_step(cx: &mut App) -> bool {
             // Only the glass counts, not the whole placement window: the halo margin around the glass
             // is transparent and lets the pointer through, so a window merely touching it must not hide the dock.
             // A dock without geometry counts as not covered: it must not tuck itself, let alone all docks.)
-            let covered = !for_windows
-                || d.geo.as_ref().is_some_and(|g| {
-                    rf_win::dock::covered::window_over(&[g.islands.left, g.islands.middle, g.islands.right])
-                });
+            let over_dock = || d.geo.as_ref().is_some_and(|g| rf_win::dock::covered::window_over(&[g.islands.left, g.islands.middle, g.islands.right]));
+            // (the desktop mode: "covered" also says that no window fills most of this monitor, see `bare_is_busy`: the dock goes away
+            // then, so that it burns nothing into an OLED screen)
+            let covered = match (on_desktop, for_windows) {
+                // no condition: the dock goes away whenever the pointer leaves it
+                (false, false) => true,
+                (false, true) => over_dock(),
+                (true, false) => !bare_is_busy(rect),
+                // both asked for: it goes away on a bare desktop AND under a window that reaches it
+                (true, true) => !bare_is_busy(rect) || over_dock(),
+            };
             (d.id, rect, band_thickness_for(unit, side_unit, host.prefs.position == DockEdge::Right, false), covered)
         })
         .collect();

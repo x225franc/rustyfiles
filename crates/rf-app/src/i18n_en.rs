@@ -3330,5 +3330,7 @@ pub const EN: &[(&str, &str)] = &[
     // Hide system tray icon (issue 2504): English in both places (Turkish left for the maintainer)
     ("Hide system tray icon", "Hide system tray icon"),
     ("Keep running in the background without showing an icon in the notification area", "Keep running in the background without showing an icon in the notification area"),
+    ("Masaüstündeyken Dock'u gizle", "Hide the dock on the desktop"),
+    ("Otomatik gizleme açıkken Dock, ekranı kaplayan büyütülmüş bir pencere yokken (masaüstü, ortada duran küçük pencereler dahil) saklanır; bir pencere büyütülünce ya da imleç alt kenara gelince geri gelir. OLED ekranlarda ekran yanmasını önler.", "With auto-hide on, the dock hides while no maximized window fills the screen (the desktop, even with small windows floating on it) and comes back when a window is maximized or the pointer reaches the bottom edge. It keeps an OLED screen from burn-in."),
 ];
 
