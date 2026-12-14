@@ -2114,11 +2114,12 @@ fn autohide_step(cx: &mut App) -> bool {
     let now = Instant::now();
     let mut changed = Vec::new();
     let Some(h) = host_mut(cx) else { return false };
-    for (id, r, band, _covered, walked) in looks {
+    for (id, r, band, own, walked) in looks {
         let covered = any_covered;
         let Some(d) = h.docks.iter_mut().find(|d| d.id == id) else { continue };
         if let Some(at) = walked {
-            d.cover_seen = Some((at, covered));
+            // (this dock's own answer is kept, not the one every dock shares)
+            d.cover_seen = Some((at, own));
         }
         let edge = h.prefs.position;
         let r = layout::edge_axes(r, edge);
