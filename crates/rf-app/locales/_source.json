@@ -21621,5 +21621,17 @@
   "key": "Kenar çubuğunda, sekmede ve adres çubuğunda Ana Sayfa yerine Bu bilgisayar yazar.",
   "tr": "Kenar çubuğunda, sekmede ve adres çubuğunda Ana Sayfa yerine Bu bilgisayar yazar.",
   "en": "The sidebar, the tab and the address bar say This PC instead of Home."
+ },
+ {
+  "id": "ef0db75c",
+  "key": "Yazarken alt klasörlerde de ara",
+  "tr": "Yazarken alt klasörlerde de ara",
+  "en": "Search subfolders while typing"
+ },
+ {
+  "id": "492fd3c7",
+  "key": "Arama kutusu Enter beklemeden açık klasörün tamamını arar; kapalıyken yalnızca görünen klasör süzülür",
+  "tr": "Arama kutusu Enter beklemeden açık klasörün tamamını arar; kapalıyken yalnızca görünen klasör süzülür",
+  "en": "The search box searches the whole open folder without waiting for Enter; off, it only filters the folder shown"
  }
 ]

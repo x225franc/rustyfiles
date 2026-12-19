@@ -1747,6 +1747,8 @@ pub struct Settings {
     pub open_after_extract: bool,
     /// Search through the Windows Search index (contents, AQS) where the folder is indexed.
     pub search_index: bool,
+    /// The search box searches the subfolders while it is typed in; off: it filters the folder shown, and Enter searches.
+    pub search_as_you_type: bool,
     /// Our own name index of the local drives: searching in subfolders takes milliseconds.
     pub name_index: bool,
     /// Folders left out of the name index (searching inside them walks the disk).
@@ -2529,6 +2531,7 @@ impl Default for Settings {
             archives_open_in: ArchiveOpen::Here,
             open_after_extract: false,
             search_index: true,
+            search_as_you_type: true,
             name_index: true,
             index_excluded: Vec::new(),
             index_hard_drives: false,
