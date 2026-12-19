@@ -6370,9 +6370,7 @@ impl FolderView {
         let thumb = self.parent_of(ei).map(|d| d.to_path_buf()).and_then(|d| {
             self.images.update(cx, |c, cx| {
                 if thumbs_on {
-                    let preview = c.thumbnail_fit(&d, e, thumb_px, box_px, cx);
-                    // (a folder's preview takes Windows a while: its plain icon stands there meanwhile, as in a list row)
-                    if preview.is_none() && e.is_dir() { c.icon_sized(&d, e, thumb_px, cx) } else { preview }
+                    c.thumbnail_fit(&d, e, thumb_px, box_px, cx)
                 } else {
                     // (the tile's own size: the 32 px list icon stretched over a tile was blurred, issue 253)
                     c.icon_sized(&d, e, thumb_px, cx)
