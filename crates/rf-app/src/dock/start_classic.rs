@@ -256,7 +256,7 @@ impl StartView {
                     .items_center()
                     .justify_between()
                     .child(div().text_size(px(14.)).font_weight(FontWeight::SEMIBOLD).text_color(pal.text().hsla()).child(t!("Tüm uygulamalar")))
-                    .child(self.page_button("start-back", t!("Geri"), true, pal, theme, cx)),
+                    .child(self.page_button("start-back", t!("Geri"), true, pal, theme, cx, |this, window, cx| this.set_page(Page::Home, window, cx))),
             )
             .child(div().h(px(8.)).flex_shrink_0())
             .child(list)
