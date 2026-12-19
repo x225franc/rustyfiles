@@ -8701,9 +8701,9 @@ impl Workspace {
             }));
         head = head.child(self.sidebar_item(
             "sb-home".into(),
-            L::House,
+            if rf_core::history::HOME_AS_THIS_PC.load(std::sync::atomic::Ordering::Relaxed) { L::Monitor } else { L::House },
             p.accent,
-            t!("Ana Sayfa").into(),
+            crate::i18n::td(&Location::Home.title()).into(),
             Location::Home,
             cur == Location::Home,
             false,
