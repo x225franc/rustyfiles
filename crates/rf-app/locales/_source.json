@@ -21633,5 +21633,11 @@
   "key": "Arama kutusu Enter beklemeden açık klasörün tamamını arar; kapalıyken yalnızca görünen klasör süzülür",
   "tr": "Arama kutusu Enter beklemeden açık klasörün tamamını arar; kapalıyken yalnızca görünen klasör süzülür",
   "en": "The search box searches the whole open folder without waiting for Enter; off, it only filters the folder shown"
+ },
+ {
+  "id": "b7964a6c",
+  "key": "Bilgisayarı yönet",
+  "tr": "Bilgisayarı yönet",
+  "en": "Manage"
  }
 ]

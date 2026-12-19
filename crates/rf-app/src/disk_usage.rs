@@ -20,6 +20,20 @@ use crate::icons;
 use crate::t;
 use crate::theme::{self, Palette};
 
+/// Drag payload of the divider between the list and the map.
+#[derive(Clone)]
+struct ListResize;
+struct ListGhost;
+impl Render for ListGhost {
+    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+        div()
+    }
+}
+
+/// The least the list and the map keep.
+const LIST_MIN_W: f32 = 300.;
+const MAP_MIN_W: f32 = 200.;
+
 /// Rows in the list (the biggest ones; the treemap shows the rest by area).
 const LIST_MAX: usize = 400;
 /// Rectangles smaller than this (either side) are not drawn.
@@ -81,6 +95,8 @@ pub struct DiskUsageView {
     /// The row a Shift+click stretches from.
     anchor: Option<u32>,
     hover: Option<u32>,
+    /// The list's width while its divider is dragged.
+    list_width: Option<f32>,
     /// Size of the treemap area, measured while drawing.
     area: Size<Pixels>,
     cells: Option<((u32, Metric, i32, i32), Vec<Cell>)>,
@@ -109,6 +125,7 @@ impl DiskUsageView {
             selected: Vec::new(),
             anchor: None,
             hover: None,
+            list_width: None,
             area: size(px(600.), px(400.)),
             cells: None,
             started: std::time::Instant::now(),
@@ -617,6 +634,8 @@ impl Render for DiskUsageView {
         }
 
         // ---- list
+        let images = crate::look::LookManager::images(cx);
+        let folder = t.path(cur);
         let mut list = v_flex().id("du-list").flex_1().min_h_0().overflow_y_scroll().p_1();
         for (i, &id) in self.kids.iter().take(LIST_MAX).enumerate() {
             let w = t.weight(id, metric);
@@ -624,6 +643,7 @@ impl Render for DiskUsageView {
             let cat = category_of(t, id);
             let is_dir = t.is_dir(id);
             let sel = self.selected.contains(&id);
+            let real = images.update(cx, |c, cx| c.path_icon(folder.join(t.name(id)), cx));
             let hov = self.hover == Some(id);
             list = list.child(
                 h_flex()
@@ -658,7 +678,10 @@ impl Render for DiskUsageView {
                             }))
                             .on_mouse_up(MouseButton::Left, |_, _, cx| cx.stop_propagation()),
                     )
-                    .child(Icon::new(icons::icon_for(cat)).size(px(16.)).text_color(theme::kind_color(cat, p.dark)))
+                    .child(match real {
+                        Some(picture) => img(picture).size(px(16.)).flex_shrink_0().into_any_element(),
+                        None => Icon::new(icons::icon_for(cat)).size(px(16.)).text_color(theme::kind_color(cat, p.dark)).into_any_element(),
+                    })
                     .child(div().flex_1().min_w_0().overflow_hidden().text_ellipsis().whitespace_nowrap().child(t.name(id).to_string()))
                     .child(div().w(px(76.)).flex_shrink_0().text_right().text_color(p.text_secondary).child(format::size(w)))
                     .child(
@@ -874,7 +897,33 @@ impl Render for DiskUsageView {
                 h_flex()
                     .flex_1()
                     .min_h_0()
-                    .child(v_flex().w(px(430.)).flex_shrink_0().h_full().border_r_1().border_color(p.divider).child(select_bar).child(list))
+                    .on_drag_move(cx.listener(|v, e: &DragMoveEvent<ListResize>, _, cx| {
+                        let wanted = f32::from(e.event.position.x - e.bounds.left());
+                        let most = (f32::from(e.bounds.size.width) - MAP_MIN_W).max(LIST_MIN_W);
+                        let width = wanted.clamp(LIST_MIN_W, most).round();
+                        if v.list_width != Some(width) {
+                            v.list_width = Some(width);
+                            cx.notify();
+                        }
+                    }))
+                    // (kept once the divider is let go, not at every move of the mouse)
+                    .on_drop(cx.listener(|v, _: &ListResize, _, cx| {
+                        if let Some(width) = v.list_width.take() {
+                            crate::settings::update(cx, |s| s.disk_list_width = width);
+                        }
+                    }))
+                    .child(v_flex().w(px(self.list_width.unwrap_or(cx.global::<crate::settings::Settings>().disk_list_width))).flex_shrink_0().h_full().border_r_1().border_color(p.divider).child(select_bar).child(list))
+                    .child(
+                        div()
+                            .id("du-divider")
+                            .w(px(5.))
+                            .ml(px(-3.))
+                            .flex_shrink_0()
+                            .h_full()
+                            .cursor_col_resize()
+                            .hover(|s| s.bg(p.accent))
+                            .on_drag(ListResize, |_, _, _, cx| cx.new(|_| ListGhost)),
+                    )
                     .child(div().relative().flex_1().min_w_0().h_full().p_2().child(div().relative().size_full().child(probe).child(map))),
             )
             .child(

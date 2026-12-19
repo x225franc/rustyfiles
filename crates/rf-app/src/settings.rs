@@ -1749,6 +1749,8 @@ pub struct Settings {
     pub search_index: bool,
     /// The search box searches the subfolders while it is typed in; off: it filters the folder shown, and Enter searches.
     pub search_as_you_type: bool,
+    /// The disk usage page's list, as wide as its divider was last dragged.
+    pub disk_list_width: f32,
     /// Our own name index of the local drives: searching in subfolders takes milliseconds.
     pub name_index: bool,
     /// Folders left out of the name index (searching inside them walks the disk).
@@ -2532,6 +2534,7 @@ impl Default for Settings {
             open_after_extract: false,
             search_index: true,
             search_as_you_type: true,
+            disk_list_width: 430.,
             name_index: true,
             index_excluded: Vec::new(),
             index_hard_drives: false,

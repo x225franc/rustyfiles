@@ -1554,6 +1554,7 @@ pub const EN: &[(&str, &str)] = &[
     ("hesaplanıyor…", "calculating…"),
     ("Metin belgesi", "Text document"),
     ("Ağ sürücüsüne bağlan…", "Map network drive…"),
+    ("Bilgisayarı yönet", "Manage"),
     ("rustyfiles'ı yeniden başlat", "Restart rustyfiles"),
     ("Boşken son kullanılanları göster", "Show recent items when empty"),
     ("Arama kutusu", "Search box"),
