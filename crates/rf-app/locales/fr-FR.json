@@ -3561,5 +3561,8 @@
  "df275285": "La barre latérale, l'onglet et la barre d'adresse affichent « Ce PC » au lieu d'« Accueil ».",
  "ef0db75c": "Chercher dans les sous-dossiers pendant la saisie",
  "492fd3c7": "La zone de recherche parcourt tout le dossier ouvert sans attendre Entrée ; désactivé, elle filtre seulement le dossier affiché",
- "b7964a6c": "Gérer"
+ "b7964a6c": "Gérer",
+ "3fcea7c7": "Calculer la taille de tous les dossiers",
+ "7b16d5ee": "Bouton pour calculer la taille de tous les dossiers",
+ "91b97c0f": "Ajoute à la barre de commandes un bouton qui calcule la taille de chaque dossier affiché. Il n'apparaît pas quand les tailles sont calculées automatiquement."
 }
