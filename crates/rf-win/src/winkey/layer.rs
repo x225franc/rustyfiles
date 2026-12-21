@@ -229,7 +229,7 @@ impl KeyLayer {
             if !self.win.any_down() {
                 self.combo_masked = false;
             }
-        } else if (win_key || self.shared.win_e_on()) && !stale {
+        } else if (win_key || self.shared.win_e_on()) && !stale && !self.shared.remote_in_front() {
             let shell_combos = win_key && self.shared.combos_on();
             // About to decide on a chord with a Windows key believed down: ask the keyboard once.
             // If neither Windows key is down, the belief is stale, so let the typing pass.
@@ -388,6 +388,19 @@ impl KeyLayer {
                 self.post_effect(e);
             }
             return r.swallow;
+        }
+        // If Alt is down (LLKHF_ALTDOWN) on a Tab press while no chord is open and the hook never saw Alt go down,
+        // Alt+Tab started in a window our hook could not see (such as an elevated app under UIPI), so Windows' own
+        // switcher is already open. Give the rest of this hold to Windows until Alt is released (issue 4128).
+        if !self.chord.is_open()
+            && !self.held.lalt
+            && !self.held.ralt
+            && input.key == Key::Tab
+            && k.flags & LLKHF_ALTDOWN != 0
+            && !input.injected
+        {
+            self.given_up = true;
+            return false;
         }
         if self.shared.alt_on() && !stand_down && !self.given_up {
             let r = self.chord.feed(input);
@@ -821,6 +834,7 @@ mod tests {
     fn the_layer_comes_back_when_the_heartbeat_does() {
         let mut r = rig();
         r.clock.set(10_000 + STALE_AFTER_MS + 1);
+        r.alt_down();
         assert!(!r.tab_down());
         r.tab_up();
         r.shared.beat(false);
@@ -849,6 +863,28 @@ mod tests {
         assert_eq!(r.posted(), vec![Posted::StartTap]);
         r.alt_down();
         assert!(r.tab_down(), "the switcher is back when the program leaves");
+    }
+
+    #[test]
+    fn a_remote_desktop_client_in_front_keeps_alt_tab_and_the_windows_key_for_the_remote_pc() {
+        // issue 4182: Chrome Remote Desktop / mstsc in front, the keys belong to the remote session
+        let mut r = rig();
+        r.shared.set_remote(true);
+        r.alt_down();
+        assert!(!r.tab_down(), "Alt+Tab passes to the remote client");
+        r.tab_up();
+        r.alt_up();
+        r.win_down(VK_LWIN);
+        r.win_up(VK_LWIN);
+        assert_eq!(r.posted(), vec![], "neither our switcher nor our Start was asked for");
+        assert_eq!(r.mask.sent(), 0, "the Windows key was not masked, the client gets a plain tap");
+        // the client leaves the front: both are ours again
+        r.shared.set_remote(false);
+        r.win_down(VK_LWIN);
+        r.win_up(VK_LWIN);
+        assert_eq!(r.posted(), vec![Posted::StartTap]);
+        r.alt_down();
+        assert!(r.tab_down());
     }
 
     #[test]
@@ -907,6 +943,24 @@ mod tests {
         // after Alt is let go the next Alt+Tab is ours again
         r.alt_down();
         assert!(r.tab_down());
+    }
+
+    #[test]
+    fn alt_tab_started_behind_uipi_gives_the_hold_to_windows_until_alt_is_released() {
+        let mut r = rig();
+        // Alt down and the first Tab were hidden by UIPI (elevated foreground window); Windows' own Alt+Tab opened
+        // and took focus, so the hook sees the second Tab with LLKHF_ALTDOWN while neither Alt key is tracked as held.
+        assert!(!r.tab_down(), "second Tab passes to Windows' switcher");
+        assert!(!r.tab_up());
+        assert!(!r.tab_down(), "further Tabs in the same hold also pass");
+        assert!(!r.tab_up());
+        assert_eq!(r.posted(), vec![], "our switcher is never opened");
+        assert_eq!(r.mask.sent(), 0);
+        // once Alt is released, the next ordinary Alt+Tab is ours again
+        assert!(!r.alt_up());
+        r.alt_down();
+        assert!(r.tab_down());
+        assert!(matches!(r.posted().as_slice(), [Posted::Chord { effect: Effect::Open { .. }, .. }]));
     }
 
     #[test]
