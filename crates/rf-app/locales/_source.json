@@ -8120,12 +8120,6 @@
   "en": "Use rustyfiles' notification panel"
  },
  {
-  "id": "a6c4a1fe",
-  "key": "Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, hafta numarasız gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.",
-  "tr": "Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, hafta numarasız gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.",
-  "en": "Clicking the clock in the dock opens rustyfiles' own panel instead of Windows' calendar: the month, a grid of days without week numbers, the time with seconds. When off, Windows' notification centre and calendar open."
- },
- {
   "id": "1d7d8489",
   "key": "Açık pencere yok",
   "tr": "Açık pencere yok",
@@ -21685,12 +21679,6 @@
   "en": "Snow falling on the desktop"
  },
  {
-  "id": "47ebc032",
-  "key": "Mevsim sürdükçe duvar kâğıdının üzerine, simgelerin arkasına kar yağar. Tam ekran bir program masaüstünü kapladığında durur ve Animasyonlar ayarına uyar.",
-  "tr": "Mevsim sürdükçe duvar kâğıdının üzerine, simgelerin arkasına kar yağar. Tam ekran bir program masaüstünü kapladığında durur ve Animasyonlar ayarına uyar.",
-  "en": "While the season holds, snow falls over the wallpaper, behind the icons. It pauses while a full-screen program covers the desktop, and it follows the Animations setting."
- },
- {
   "id": "787c5375",
   "key": "Kar tanesi sayısı",
   "tr": "Kar tanesi sayısı",
@@ -23279,5 +23267,869 @@
   "key": "The server asks for a sign-in. It is kept until rustyfiles closes and is not saved.",
   "tr": "The server asks for a sign-in. It is kept until rustyfiles closes and is not saved.",
   "en": "The server asks for a sign-in. It is kept until rustyfiles closes and is not saved."
+ },
+ {
+  "id": "ad7fbd1c",
+  "key": "Son öğenin ötesine kaydır",
+  "tr": "Son öğenin ötesine kaydır",
+  "en": "Scroll past the last item"
+ },
+ {
+  "id": "abe09d1d",
+  "key": "Pencereye sığmayan bir liste, son satırı en üste gelene kadar kaydırılabilir. Altında kalan boş yere sağ tıklayabilir veya dosya bırakabilirsiniz.",
+  "tr": "Pencereye sığmayan bir liste, son satırı en üste gelene kadar kaydırılabilir. Altında kalan boş yere sağ tıklayabilir veya dosya bırakabilirsiniz.",
+  "en": "A list too long for the window can be scrolled until its last line is at the top. The empty room under it is there to right-click or to drop files on."
+ },
+ {
+  "id": "fcd5bab8",
+  "key": "Seçili dosyalar",
+  "tr": "Seçili dosyalar",
+  "en": "Selected files"
+ },
+ {
+  "id": "cc4e22b9",
+  "key": "Seçili dosya ve klasörler vurgu rengiyle bu güçte doldurulur; uzun listelerde daha kolay bulunurlar.",
+  "tr": "Seçili dosya ve klasörler vurgu rengiyle bu güçte doldurulur; uzun listelerde daha kolay bulunurlar.",
+  "en": "Selected files and folders are filled with the accent colour at this strength, so they are easier to find in a long list."
+ },
+ {
+  "id": "499812aa",
+  "key": "Sade gri",
+  "tr": "Sade gri",
+  "en": "Plain grey"
+ },
+ {
+  "id": "a097febb",
+  "key": "PDF dosyalarını rustyfiles gösterir",
+  "tr": "PDF dosyalarını rustyfiles gösterir",
+  "en": "PDF files drawn by rustyfiles"
+ },
+ {
+  "id": "fc277dea",
+  "key": "Önizleme PDF'leri DirectLook gibi kendisi çizer; kurulu PDF programının önizlemesi (araç çubuğu, araması) kullanılmaz",
+  "tr": "Önizleme PDF'leri DirectLook gibi kendisi çizer; kurulu PDF programının önizlemesi (araç çubuğu, araması) kullanılmaz",
+  "en": "The preview draws PDF files itself, as DirectLook does, instead of through the installed PDF program and its toolbar and search"
+ },
+ {
+  "id": "2956efcf",
+  "key": "Renk uzayı",
+  "tr": "Renk uzayı",
+  "en": "Color space"
+ },
+ {
+  "id": "6347c066",
+  "key": "Takvimde ISO hafta numaralarını göster",
+  "tr": "Takvimde ISO hafta numaralarını göster",
+  "en": "Show ISO week numbers in the calendar"
+ },
+ {
+  "id": "72c7ae40",
+  "key": "Her satırın başında o satırdaki perşembenin ISO 8601 hafta numarası görünür. Haftanın ilk günü değişmez.",
+  "tr": "Her satırın başında o satırdaki perşembenin ISO 8601 hafta numarası görünür. Haftanın ilk günü değişmez.",
+  "en": "Each row starts with the ISO 8601 week number of its Thursday. Your first day of the week stays the same."
+ },
+ {
+  "id": "933cdc21",
+  "key": "HyperSearch açıkken Dock'u göster",
+  "tr": "HyperSearch açıkken Dock'u göster",
+  "en": "Show the Dock while HyperSearch is open"
+ },
+ {
+  "id": "4ccec25d",
+  "key": "Otomatik gizleme açıkken HyperSearch açılınca Dock da aynı ekranda çıkar, arama kapanınca yeniden saklanır.",
+  "tr": "Otomatik gizleme açıkken HyperSearch açılınca Dock da aynı ekranda çıkar, arama kapanınca yeniden saklanır.",
+  "en": "With auto-hide on, the Dock comes up on the same screen when HyperSearch opens, and hides again when the search closes."
+ },
+ {
+  "id": "04d69850",
+  "key": "Bir takvimin rengini seçmek için adresinden sonra bir boşluk bırakıp rengi yazın, örneğin: #30D158",
+  "tr": "Bir takvimin rengini seçmek için adresinden sonra bir boşluk bırakıp rengi yazın, örneğin: #30D158",
+  "en": "To choose a calendar's colour, write a space and the colour after its address, for example: #30D158"
+ },
+ {
+  "id": "e1b5f9ce",
+  "key": "Daraltılan grupları hatırla",
+  "tr": "Daraltılan grupları hatırla",
+  "en": "Remember collapsed groups"
+ },
+ {
+  "id": "1f092b30",
+  "key": "Bir klasörde daraltılan gruplar, klasör yeniden açıldığında da daraltılmış gelir; rustyfiles yeniden başlatıldıktan sonra da",
+  "tr": "Bir klasörde daraltılan gruplar, klasör yeniden açıldığında da daraltılmış gelir; rustyfiles yeniden başlatıldıktan sonra da",
+  "en": "Groups collapsed in a folder are still collapsed when it is opened again, also after rustyfiles restarts"
+ },
+ {
+  "id": "ecfedaba",
+  "key": "Klasörler sıralamayla birlikte döner",
+  "tr": "Klasörler sıralamayla birlikte döner",
+  "en": "Folders turn with the sort"
+ },
+ {
+  "id": "446f4828",
+  "key": "Azalan sırada klasörler Dosya Gezgini'ndeki gibi listenin sonuna geçer, artan sırada başa döner.",
+  "tr": "Azalan sırada klasörler Dosya Gezgini'ndeki gibi listenin sonuna geçer, artan sırada başa döner.",
+  "en": "In descending order the folders go to the end of the list, as in File Explorer, and in ascending order back to the top."
+ },
+ {
+  "id": "725aea8b",
+  "key": "Mevsim sürdükçe duvar kâğıdının üzerine, simgelerin arkasına kar yağar. Tam ekran bir program masaüstünü kapladığında durur.",
+  "tr": "Mevsim sürdükçe duvar kâğıdının üzerine, simgelerin arkasına kar yağar. Tam ekran bir program masaüstünü kapladığında durur.",
+  "en": "While the season holds, snow falls over the wallpaper, behind the icons. It pauses while a full-screen program covers the desktop."
+ },
+ {
+  "id": "88f5c724",
+  "key": "Kaynak:",
+  "tr": "Kaynak:",
+  "en": "Source:"
+ },
+ {
+  "id": "5820838b",
+  "key": "Birden çok klasör",
+  "tr": "Birden çok klasör",
+  "en": "Several folders"
+ },
+ {
+  "id": "ef898bb2",
+  "key": "Ad çakışmasında öne çıkan yanıt",
+  "tr": "Ad çakışmasında öne çıkan yanıt",
+  "en": "Highlighted answer when a name already exists"
+ },
+ {
+  "id": "532de4ec",
+  "key": "Kopyalanan ya da taşınan bir ad hedefte zaten varsa, işlemin kartında renkli gösterilen düğme. Diğerleri yine bir tıkla seçilir.",
+  "tr": "Kopyalanan ya da taşınan bir ad hedefte zaten varsa, işlemin kartında renkli gösterilen düğme. Diğerleri yine bir tıkla seçilir.",
+  "en": "When a copied or moved name already exists at the destination: the button the operation's card shows in colour. The others are still one click away."
+ },
+ {
+  "id": "738b7e38",
+  "key": "Yol çubuğunda sürücüye tıklayınca sürücü listesini aç",
+  "tr": "Yol çubuğunda sürücüye tıklayınca sürücü listesini aç",
+  "en": "Clicking the drive in the path bar opens the drive list"
+ },
+ {
+  "id": "41c51f0f",
+  "key": "Adres çubuğunun başındaki sürücü harfine (C:) tıklamak, Alt+F1 / Alt+F2 listesini o panel için açar. Sürücünün kökü için listede mevcut sürücüyü seçin.",
+  "tr": "Adres çubuğunun başındaki sürücü harfine (C:) tıklamak, Alt+F1 / Alt+F2 listesini o panel için açar. Sürücünün kökü için listede mevcut sürücüyü seçin.",
+  "en": "Clicking the drive letter (C:) at the start of the address bar opens the Alt+F1 / Alt+F2 drive list for that pane. To go to the drive's root, pick the current drive in the list."
+ },
+ {
+  "id": "0c7c836d",
+  "key": "Desktop selection fade",
+  "tr": "Desktop selection fade",
+  "en": "Desktop selection fade"
+ },
+ {
+  "id": "9d982ebd",
+  "key": "How long the selection rectangle on the desktop takes to fade after you let go. The default is KDE Plasma's 100 ms; 0 is gone at once. Follows the Animations setting.",
+  "tr": "How long the selection rectangle on the desktop takes to fade after you let go. The default is KDE Plasma's 100 ms; 0 is gone at once. Follows the Animations setting.",
+  "en": "How long the selection rectangle on the desktop takes to fade after you let go. The default is KDE Plasma's 100 ms; 0 is gone at once. Follows the Animations setting."
+ },
+ {
+  "id": "5c829381",
+  "key": "Sütun görünümünü açılan klasörden başlat",
+  "tr": "Sütun görünümünü açılan klasörden başlat",
+  "en": "Start Columns view at the opened folder"
+ },
+ {
+  "id": "6368f40f",
+  "key": "Sütun görünümünde soldaki üst klasör sütunlarını gizler.",
+  "tr": "Sütun görünümünde soldaki üst klasör sütunlarını gizler.",
+  "en": "Hide parent folder columns on the left in Columns view."
+ },
+ {
+  "id": "9b2fbac9",
+  "key": "Klasörlerin küçük resimlerini gizle",
+  "tr": "Klasörlerin küçük resimlerini gizle",
+  "en": "Hide thumbnails of folders"
+ },
+ {
+  "id": "7864e1d9",
+  "key": "Klasörler, içlerindeki resimlerle değil düz simgeleriyle gösterilir; dosyaların küçük resimleri kalır",
+  "tr": "Klasörler, içlerindeki resimlerle değil düz simgeleriyle gösterilir; dosyaların küçük resimleri kalır",
+  "en": "Folders show their plain icon instead of the pictures inside them; files keep their thumbnails"
+ },
+ {
+  "id": "78c7f3a4",
+  "key": "FTP bağlantısı yok",
+  "tr": "FTP bağlantısı yok",
+  "en": "No FTP connections"
+ },
+ {
+  "id": "2dee8d20",
+  "key": "Özellikler (Ağ ve Paylaşım Merkezi)",
+  "tr": "Özellikler (Ağ ve Paylaşım Merkezi)",
+  "en": "Properties (Network and Sharing Center)"
+ },
+ {
+  "id": "729abd0c",
+  "key": "Ağ bağlantıları (bağdaştırıcılar)",
+  "tr": "Ağ bağlantıları (bağdaştırıcılar)",
+  "en": "Network connections (adapters)"
+ },
+ {
+  "id": "5afc4b67",
+  "key": "Windows ağ ayarları",
+  "tr": "Windows ağ ayarları",
+  "en": "Windows network settings"
+ },
+ {
+  "id": "d2e9162a",
+  "key": "Gelişmiş paylaşım ayarları",
+  "tr": "Gelişmiş paylaşım ayarları",
+  "en": "Advanced sharing settings"
+ },
+ {
+  "id": "d8e09d56",
+  "key": "FTP ayarları",
+  "tr": "FTP ayarları",
+  "en": "FTP settings"
+ },
+ {
+  "id": "d75d23b7",
+  "key": "FTP bağlantıları",
+  "tr": "FTP bağlantıları",
+  "en": "FTP connections"
+ },
+ {
+  "id": "bd8e508e",
+  "key": "Yer imlerini yeni sekmede aç",
+  "tr": "Yer imlerini yeni sekmede aç",
+  "en": "Open bookmarks in a new tab"
+ },
+ {
+  "id": "fe4debac",
+  "key": "Yer imleri çubuğundaki bir klasöre tıklamak onu öndeki sekmenin yerine yeni bir sekmede açar.",
+  "tr": "Yer imleri çubuğundaki bir klasöre tıklamak onu öndeki sekmenin yerine yeni bir sekmede açar.",
+  "en": "Clicking a folder in the bookmarks bar opens it in a new tab instead of the one in front."
+ },
+ {
+  "id": "65940ea5",
+  "key": "Kenar çubuğundakileri yeni sekmede aç",
+  "tr": "Kenar çubuğundakileri yeni sekmede aç",
+  "en": "Open sidebar items in a new tab"
+ },
+ {
+  "id": "7b0e3c36",
+  "key": "Kenar çubuğundaki bir yere ya da klasör ağacındaki bir klasöre tıklamak onu öndeki sekmenin yerine yeni bir sekmede açar.",
+  "tr": "Kenar çubuğundaki bir yere ya da klasör ağacındaki bir klasöre tıklamak onu öndeki sekmenin yerine yeni bir sekmede açar.",
+  "en": "Clicking a place in the sidebar, or a folder in its tree, opens it in a new tab instead of the one in front."
+ },
+ {
+  "id": "0fb5900b",
+  "key": "Orta tuşa tıklayınca üst klasöre çık",
+  "tr": "Orta tuşa tıklayınca üst klasöre çık",
+  "en": "Middle-click to go up a folder"
+ },
+ {
+  "id": "142511ac",
+  "key": "Boş alana ya da Ayrıntılar görünümünde bir satırın ad dışındaki yerine orta tuşla tıklayınca üst klasöre çıkılır. Bir öğenin üstüne orta tuşla tıklamak onu yine yeni sekmede açar.",
+  "tr": "Boş alana ya da Ayrıntılar görünümünde bir satırın ad dışındaki yerine orta tuşla tıklayınca üst klasöre çıkılır. Bir öğenin üstüne orta tuşla tıklamak onu yine yeni sekmede açar.",
+  "en": "A middle-click on empty space, or in Details view on a row outside its name, goes up to the parent folder. A middle-click on an item still opens it in a new tab."
+ },
+ {
+  "id": "702c7783",
+  "key": "Renk",
+  "tr": "Renk",
+  "en": "Color"
+ },
+ {
+  "id": "09621944",
+  "key": "Ayarlar ve temalar",
+  "tr": "Ayarlar ve temalar",
+  "en": "Settings and themes"
+ },
+ {
+  "id": "eac22b50",
+  "key": "Yalnızca ayarlar",
+  "tr": "Yalnızca ayarlar",
+  "en": "Settings only"
+ },
+ {
+  "id": "74f0e52e",
+  "key": "Yeni temalar",
+  "tr": "Yeni temalar",
+  "en": "New themes"
+ },
+ {
+  "id": "0e4c0dc1",
+  "key": "Bu dosyada temalar da var. Yalnızca dosyaya güveniyorsan al:",
+  "tr": "Bu dosyada temalar da var. Yalnızca dosyaya güveniyorsan al:",
+  "en": "This file also brings themes. Take them only if you trust the file:"
+ },
+ {
+  "id": "ded1834d",
+  "key": "Ayarlar dışa aktarılamadı",
+  "tr": "Ayarlar dışa aktarılamadı",
+  "en": "The settings could not be exported"
+ },
+ {
+  "id": "b1cbac2b",
+  "key": "Ayarlar dışa aktarıldı. Bir temanın kullanamadığı şu dosyalar dışarıda kaldı:",
+  "tr": "Ayarlar dışa aktarıldı. Bir temanın kullanamadığı şu dosyalar dışarıda kaldı:",
+  "en": "The settings were exported. These files, which no theme can use, were left out:"
+ },
+ {
+  "id": "ab84c7f3",
+  "key": "Ayarlar alındı. Şu temalar alınamadı, ayrıntı günlükte:",
+  "tr": "Ayarlar alındı. Şu temalar alınamadı, ayrıntı günlükte:",
+  "en": "The settings were imported. These themes could not be; the log has the details:"
+ },
+ {
+  "id": "65e928b2",
+  "key": "Colour file names by type",
+  "tr": "Colour file names by type",
+  "en": "Colour file names by type"
+ },
+ {
+  "id": "7e822252",
+  "key": "A file's name takes the colour the theme folder gives its extension in theme.toml ([[file_colors]], see docs/themes.md on GitHub). Folders keep the usual colour.",
+  "tr": "A file's name takes the colour the theme folder gives its extension in theme.toml ([[file_colors]], see docs/themes.md on GitHub). Folders keep the usual colour.",
+  "en": "A file's name takes the colour the theme folder gives its extension in theme.toml ([[file_colors]], see docs/themes.md on GitHub). Folders keep the usual colour."
+ },
+ {
+  "id": "784d133c",
+  "key": "Pencere her dosyaya uysun",
+  "tr": "Pencere her dosyaya uysun",
+  "en": "Fit the window to each file"
+ },
+ {
+  "id": "abe5f33b",
+  "key": "Ok tuşlarıyla başka bir dosyaya geçince pencere o dosyanın boyutunu alır. Kendiniz boyutlandırdığınız ya da ekranı kaplayan bir pencere olduğu gibi kalır. Kapalıyken pencere boyutunu korur.",
+  "tr": "Ok tuşlarıyla başka bir dosyaya geçince pencere o dosyanın boyutunu alır. Kendiniz boyutlandırdığınız ya da ekranı kaplayan bir pencere olduğu gibi kalır. Kapalıyken pencere boyutunu korur.",
+  "en": "When you step to another file with the arrow keys, the window takes that file's size. A window you resized yourself or maximized stays as it is. When off, the window keeps its size."
+ },
+ {
+  "id": "aead6317",
+  "key": "PDF kenarlığını gizle",
+  "tr": "PDF kenarlığını gizle",
+  "en": "Hide PDF page border"
+ },
+ {
+  "id": "3b956481",
+  "key": "Grup",
+  "tr": "Grup",
+  "en": "Group"
+ },
+ {
+  "id": "ab25b684",
+  "key": "Etiket rengi",
+  "tr": "Etiket rengi",
+  "en": "Tag color"
+ },
+ {
+  "id": "efde30c3",
+  "key": "Rounder Start logo",
+  "tr": "Rounder Start logo",
+  "en": "Rounder Start logo"
+ },
+ {
+  "id": "daf9531d",
+  "key": "The outer corners of the Start button's logo are clearly rounded.",
+  "tr": "The outer corners of the Start button's logo are clearly rounded.",
+  "en": "The outer corners of the Start button's logo are clearly rounded."
+ },
+ {
+  "id": "b6289421",
+  "key": "Windows'un fidye yazılımı koruması (Denetimli klasör erişimi) rustyfiles'ın bu klasörü değiştirmesini engelledi. İzin vermek için: Windows Güvenliği > Virüs ve tehdit koruması > Fidye yazılımı korumasını yönet > Denetimli klasör erişimi üzerinden bir uygulamaya izin ver.",
+  "tr": "Windows'un fidye yazılımı koruması (Denetimli klasör erişimi) rustyfiles'ın bu klasörü değiştirmesini engelledi. İzin vermek için: Windows Güvenliği > Virüs ve tehdit koruması > Fidye yazılımı korumasını yönet > Denetimli klasör erişimi üzerinden bir uygulamaya izin ver.",
+  "en": "Windows' ransomware protection (Controlled folder access) kept rustyfiles from changing this folder. To allow it: Windows Security > Virus & threat protection > Manage ransomware protection > Allow an app through Controlled folder access."
+ },
+ {
+  "id": "58453657",
+  "key": "Bu uygulamanın bildirimlerini temizle",
+  "tr": "Bu uygulamanın bildirimlerini temizle",
+  "en": "Clear notifications from this app"
+ },
+ {
+  "id": "6f72562e",
+  "key": "Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.",
+  "tr": "Dock'taki saate tıklayınca Windows'un takvimi yerine rustyfiles'ın paneli açılır: ay, gün tablosu, saniyeli saat. Kapalıyken Windows'un bildirim merkezi ve takvimi açılır.",
+  "en": "Clicking the clock in the dock opens rustyfiles' own panel instead of Windows' calendar: the month, a grid of days, the time with seconds. When off, Windows' notification centre and calendar open."
+ },
+ {
+  "id": "33e9c081",
+  "key": "Win+sayı diğer programlara kalsın",
+  "tr": "Win+sayı diğer programlara kalsın",
+  "en": "Leave Win+number to other programs"
+ },
+ {
+  "id": "05ba0c14",
+  "key": "Açıkken Win+1 … Win+9 ve Win+0 Dock'taki uygulamaları açmaz: tuşlar diğer programların kısayollarına gider. Windows tuşunun diğer işlevleri değişmez.",
+  "tr": "Açıkken Win+1 … Win+9 ve Win+0 Dock'taki uygulamaları açmaz: tuşlar diğer programların kısayollarına gider. Windows tuşunun diğer işlevleri değişmez.",
+  "en": "When on, Win+1 to Win+9 and Win+0 do not open the Dock's apps: the keys go to other programs' shortcuts. The rest of the Windows key does not change."
+ },
+ {
+  "id": "c4d2f127",
+  "key": "Win+Shift+S diğer programlara kalsın",
+  "tr": "Win+Shift+S diğer programlara kalsın",
+  "en": "Leave Win+Shift+S to other programs"
+ },
+ {
+  "id": "35205ab2",
+  "key": "rustyfiles Explorer'ın yerine çalışırken Win+Shift+S ekran alıntısını başlatmaz; tuşu kullandığınız ekran görüntüsü programı alır. Alıntı, denetim merkezindeki düğmesinden açılmaya devam eder.",
+  "tr": "rustyfiles Explorer'ın yerine çalışırken Win+Shift+S ekran alıntısını başlatmaz; tuşu kullandığınız ekran görüntüsü programı alır. Alıntı, denetim merkezindeki düğmesinden açılmaya devam eder.",
+  "en": "While rustyfiles runs in place of Explorer, Win+Shift+S does not start the screen snip; the key goes to the screenshot program you use. The snip still opens from its button in the control centre."
+ },
+ {
+  "id": "3f237e1b",
+  "key": "Win+V diğer programlara kalsın",
+  "tr": "Win+V diğer programlara kalsın",
+  "en": "Leave Win+V to other programs"
+ },
+ {
+  "id": "8322a035",
+  "key": "rustyfiles Explorer'ın yerine çalışırken Win+V'yi kullandığınız pano programı alır. rustyfiles'ın kendi pano geçmişi açıksa tuş onun olmaya devam eder.",
+  "tr": "rustyfiles Explorer'ın yerine çalışırken Win+V'yi kullandığınız pano programı alır. rustyfiles'ın kendi pano geçmişi açıksa tuş onun olmaya devam eder.",
+  "en": "While rustyfiles runs in place of Explorer, Win+V goes to the clipboard program you use. If rustyfiles' own clipboard history is on, the key stays its own."
+ },
+ {
+  "id": "8f77ad02",
+  "key": "Tam ekranda şarkı değişimini gizle",
+  "tr": "Tam ekranda şarkı değişimini gizle",
+  "en": "Hide song changes in full screen"
+ },
+ {
+  "id": "7aa00267",
+  "key": "Tam ekran bir oyun ya da uygulama öndeyken yeni bir şarkı başladığında HyperIsland açılmaz; tam ekrandan çıkınca şarkı bildirimleri yine görünür.",
+  "tr": "Tam ekran bir oyun ya da uygulama öndeyken yeni bir şarkı başladığında HyperIsland açılmaz; tam ekrandan çıkınca şarkı bildirimleri yine görünür.",
+  "en": "Do not pop up HyperIsland when a new song starts over a full-screen game or app; song alerts still show outside full screen."
+ },
+ {
+  "id": "b73d22a7",
+  "key": "Middle click on a dock icon closes the app",
+  "tr": "Middle click on a dock icon closes the app",
+  "en": "Middle click on a dock icon closes the app"
+ },
+ {
+  "id": "34126393",
+  "key": "A middle click (the wheel) on a running app's icon in the dock asks its window used last to close, as the app menu's \"Close window\" does. Off: a middle click starts another instance, as before.",
+  "tr": "A middle click (the wheel) on a running app's icon in the dock asks its window used last to close, as the app menu's \"Close window\" does. Off: a middle click starts another instance, as before.",
+  "en": "A middle click (the wheel) on a running app's icon in the dock asks its window used last to close, as the app menu's \"Close window\" does. Off: a middle click starts another instance, as before."
+ },
+ {
+  "id": "88b98799",
+  "key": "Sağ tık menüsünde gösterilenler",
+  "tr": "Sağ tık menüsünde gösterilenler",
+  "en": "Shown in the right-click menu"
+ },
+ {
+  "id": "d52616c6",
+  "key": "İşaretli satırlar simgelerin sağ tık menüsünde görünür; gizlemek ya da geri getirmek için üzerine tıklayın. Bir uygulamaya uymayan satır zaten gösterilmez.",
+  "tr": "İşaretli satırlar simgelerin sağ tık menüsünde görünür; gizlemek ya da geri getirmek için üzerine tıklayın. Bir uygulamaya uymayan satır zaten gösterilmez.",
+  "en": "The marked rows are shown in the right-click menu of the icons; click one to hide it or bring it back. A row that does not apply to an app is not shown anyway."
+ },
+ {
+  "id": "e09dde20",
+  "key": "Tüm etiketleri kaldır",
+  "tr": "Tüm etiketleri kaldır",
+  "en": "Remove all tags"
+ },
+ {
+  "id": "d86f81fa",
+  "key": "Yeni sekme zaten açıksa ona geç",
+  "tr": "Yeni sekme zaten açıksa ona geç",
+  "en": "Go to the new tab that is already open"
+ },
+ {
+  "id": "89115b97",
+  "key": "Ctrl+T, + düğmesi ve sekme menüsü, yeni sekmenin açtığı yeri hâlâ gösteren bir sekme varsa bir tane daha açmak yerine o sekmeye geçer",
+  "tr": "Ctrl+T, + düğmesi ve sekme menüsü, yeni sekmenin açtığı yeri hâlâ gösteren bir sekme varsa bir tane daha açmak yerine o sekmeye geçer",
+  "en": "Ctrl+T, the + button and the tab menu go to a tab that still shows what a new tab opens, instead of opening one more"
+ },
+ {
+  "id": "a1217883",
+  "key": "Dikkat isteyen uygulamaları gösterme",
+  "tr": "Dikkat isteyen uygulamaları gösterme",
+  "en": "Do not show which apps ask for attention"
+ },
+ {
+  "id": "df1536a5",
+  "key": "Bir pencere yanıp söndüğünde uygulamasının simgesinde kırmızı nokta çıkmaz, simge zıplamaz ve otomatik gizlenen Dock açılmaz. Windows'un \"Görev çubuğu uygulamalarında yanıp sönmeyi göster\" ayarı kapalıysa bu zaten böyledir.",
+  "tr": "Bir pencere yanıp söndüğünde uygulamasının simgesinde kırmızı nokta çıkmaz, simge zıplamaz ve otomatik gizlenen Dock açılmaz. Windows'un \"Görev çubuğu uygulamalarında yanıp sönmeyi göster\" ayarı kapalıysa bu zaten böyledir.",
+  "en": "When a window flashes, its app's icon gets no red dot and does not bounce, and an auto-hidden Dock does not come up. With Windows' own \"Show flashing on taskbar apps\" off this is so already."
+ },
+ {
+  "id": "947d632c",
+  "key": "Pencere yokken de ince kalsın",
+  "tr": "Pencere yokken de ince kalsın",
+  "en": "Keep the dock thin when no window is open"
+ },
+ {
+  "id": "8d60f68a",
+  "key": "Açıkken, ekranda hiç pencere açık değilken de orta ada ince kalır, büyütülmüş bir pencere varmış gibi. Fare yaklaşınca yine büyür.",
+  "tr": "Açıkken, ekranda hiç pencere açık değilken de orta ada ince kalır, büyütülmüş bir pencere varmış gibi. Fare yaklaşınca yine büyür.",
+  "en": "When on, the middle island also stays thin while no window is open on its screen, as if a window were maximized. It still grows when the pointer comes near."
+ },
+ {
+  "id": "3f8d6bb0",
+  "key": "Açma, konum ve boyut",
+  "tr": "Açma, konum ve boyut",
+  "en": "On, position and size"
+ },
+ {
+  "id": "5b5161aa",
+  "key": "Yerleşim",
+  "tr": "Yerleşim",
+  "en": "Layout"
+ },
+ {
+  "id": "489b3800",
+  "key": "Gizleme",
+  "tr": "Gizleme",
+  "en": "Hiding"
+ },
+ {
+  "id": "cce42d0d",
+  "key": "Hareket",
+  "tr": "Hareket",
+  "en": "Motion"
+ },
+ {
+  "id": "8dc0e358",
+  "key": "HyperIsland",
+  "tr": "HyperIsland",
+  "en": "HyperIsland"
+ },
+ {
+  "id": "2bd82824",
+  "key": "Uygulamalar ve simgeler",
+  "tr": "Uygulamalar ve simgeler",
+  "en": "Apps and icons"
+ },
+ {
+  "id": "8e223ad3",
+  "key": "Önizlemeler",
+  "tr": "Önizlemeler",
+  "en": "Previews"
+ },
+ {
+  "id": "cedf10c9",
+  "key": "Simge üzerinde tekerlek",
+  "tr": "Simge üzerinde tekerlek",
+  "en": "The wheel over an icon"
+ },
+ {
+  "id": "9c346f28",
+  "key": "Büyütülmüş pencerede",
+  "tr": "Büyütülmüş pencerede",
+  "en": "With a maximized window"
+ },
+ {
+  "id": "74414b6a",
+  "key": "Birden çok ekran",
+  "tr": "Birden çok ekran",
+  "en": "Several screens"
+ },
+ {
+  "id": "e2d48362",
+  "key": "Denetim merkezi ve ses",
+  "tr": "Denetim merkezi ve ses",
+  "en": "Control centre and sound"
+ },
+ {
+  "id": "c7425321",
+  "key": "Takvim ve bildirimler",
+  "tr": "Takvim ve bildirimler",
+  "en": "Calendar and notifications"
+ },
+ {
+  "id": "8b45d221",
+  "key": "Saat ve simgeler",
+  "tr": "Saat ve simgeler",
+  "en": "Clock and symbols"
+ },
+ {
+  "id": "69e4b132",
+  "key": "Tepsi",
+  "tr": "Tepsi",
+  "en": "Tray"
+ },
+ {
+  "id": "a847d81a",
+  "key": "Tüm masaüstlerindeki pencereleri göster",
+  "tr": "Tüm masaüstlerindeki pencereleri göster",
+  "en": "Show windows from all desktops"
+ },
+ {
+  "id": "9a3543cf",
+  "key": "Dock, diğer sanal masaüstlerinde açık olan uygulamaları da gösterir; birine tıklayınca Windows onun masaüstüne geçer. Kapalıyken yalnızca bulunduğunuz masaüstündekiler görünür.",
+  "tr": "Dock, diğer sanal masaüstlerinde açık olan uygulamaları da gösterir; birine tıklayınca Windows onun masaüstüne geçer. Kapalıyken yalnızca bulunduğunuz masaüstündekiler görünür.",
+  "en": "The Dock also shows the apps open on your other virtual desktops; clicking one takes you to its desktop. Off: only those on the desktop you are on."
+ },
+ {
+  "id": "70807d11",
+  "key": "Geri Dönüşüm Kutusu ve İndirilenler yalnızca ana ekranda",
+  "tr": "Geri Dönüşüm Kutusu ve İndirilenler yalnızca ana ekranda",
+  "en": "Show the Recycle Bin and Downloads only on the main monitor's Dock"
+ },
+ {
+  "id": "9c11d467",
+  "key": "Her ekranda bir Dock varken Geri Dönüşüm Kutusu ve İndirilenler yalnızca ana ekranın Dock'unda gösterilir.",
+  "tr": "Her ekranda bir Dock varken Geri Dönüşüm Kutusu ve İndirilenler yalnızca ana ekranın Dock'unda gösterilir.",
+  "en": "With a Dock on every monitor, the Recycle Bin and Downloads are shown on the main screen's Dock only."
+ },
+ {
+  "id": "5127c956",
+  "key": "Tekerleğin ses adımı",
+  "tr": "Tekerleğin ses adımı",
+  "en": "Volume step of the wheel"
+ },
+ {
+  "id": "69abd1ca",
+  "key": "Ses simgesi ya da bir uygulamanın Dock simgesi üzerinde fare tekerleğinin bir çentiği sesi bu kadar açar ya da kısar. Varsayılan, her birinin kendi adımıdır: sistemin sesi için %2, bir uygulamanınki için %5.",
+  "tr": "Ses simgesi ya da bir uygulamanın Dock simgesi üzerinde fare tekerleğinin bir çentiği sesi bu kadar açar ya da kısar. Varsayılan, her birinin kendi adımıdır: sistemin sesi için %2, bir uygulamanınki için %5.",
+  "en": "One notch of the mouse wheel over the volume symbol or an app's Dock icon turns the volume up or down this far. Default keeps each one's own step: 2 % for the overall volume, 5 % for an app's."
+ },
+ {
+  "id": "29368d06",
+  "key": "Animasyon hızı",
+  "tr": "Animasyon hızı",
+  "en": "Animation speed"
+ },
+ {
+  "id": "5e6d064d",
+  "key": "Dock'un hareketlerinin hızı: simgelerin büyümesi, yerine kayması, Dock'un incelip kalınlaşması ve gizlenirken kayması.",
+  "tr": "Dock'un hareketlerinin hızı: simgelerin büyümesi, yerine kayması, Dock'un incelip kalınlaşması ve gizlenirken kayması.",
+  "en": "How fast the dock moves: the icons growing and sliding into place, the dock turning thin and full, and its slide when it hides."
+ },
+ {
+  "id": "59e2cf70",
+  "key": "Çok yavaş",
+  "tr": "Çok yavaş",
+  "en": "Very slow"
+ },
+ {
+  "id": "e44e9e8a",
+  "key": "Yavaş",
+  "tr": "Yavaş",
+  "en": "Slow"
+ },
+ {
+  "id": "4a250648",
+  "key": "Biraz yavaş",
+  "tr": "Biraz yavaş",
+  "en": "A little slow"
+ },
+ {
+  "id": "b9d93c23",
+  "key": "Çok hızlı",
+  "tr": "Çok hızlı",
+  "en": "Very fast"
+ },
+ {
+  "id": "211c3b9d",
+  "key": "Masaüstünde kısayol oklarını gizle",
+  "tr": "Masaüstünde kısayol oklarını gizle",
+  "en": "Hide shortcut arrows on the desktop"
+ },
+ {
+  "id": "bd6cc2b2",
+  "key": "Klasörlerdeki okları değiştirmez. Dosyalar sayfasında gizlenen oklar burada da gizli kalır.",
+  "tr": "Klasörlerdeki okları değiştirmez. Dosyalar sayfasında gizlenen oklar burada da gizli kalır.",
+  "en": "Leaves folder arrows unchanged. Arrows hidden under Files stay hidden here too."
+ },
+ {
+  "id": "673e97d8",
+  "key": "Diğer ekranlarda Dock boyutu",
+  "tr": "Diğer ekranlarda Dock boyutu",
+  "en": "Dock size on other monitors"
+ },
+ {
+  "id": "bbbfb893",
+  "key": "Ana ekran dışındaki ekranlardaki Dock'un boyutunu ayrıca ayarlayın.",
+  "tr": "Ana ekran dışındaki ekranlardaki Dock'un boyutunu ayrıca ayarlayın.",
+  "en": "Set the Dock's size on the monitors other than the main one separately."
+ },
+ {
+  "id": "42cf7000",
+  "key": "Ana ekranla aynı",
+  "tr": "Ana ekranla aynı",
+  "en": "Same as main monitor"
+ },
+ {
+  "id": "109bb896",
+  "key": "Sol panelin sürücüsünü seç",
+  "tr": "Sol panelin sürücüsünü seç",
+  "en": "Choose the left pane's drive"
+ },
+ {
+  "id": "23abb485",
+  "key": "Sağ panelin sürücüsünü seç",
+  "tr": "Sağ panelin sürücüsünü seç",
+  "en": "Choose the right pane's drive"
+ },
+ {
+  "id": "f7884723",
+  "key": "Taşınabilir cihaz",
+  "tr": "Taşınabilir cihaz",
+  "en": "Portable device"
+ },
+ {
+  "id": "67159a1c",
+  "key": "İki parmakla kaydırarak geri veya ileri git",
+  "tr": "İki parmakla kaydırarak geri veya ileri git",
+  "en": "Swipe with two fingers to go back or forward"
+ },
+ {
+  "id": "1eb67807",
+  "key": "Dosya listesinde sağa kaydırınca geri, sola kaydırınca ileri gider. Yatay kaydırılabilen görünümlerde liste kayar.",
+  "tr": "Dosya listesinde sağa kaydırınca geri, sola kaydırınca ileri gider. Yatay kaydırılabilen görünümlerde liste kayar.",
+  "en": "Swipe right over the file list to go back or left to go forward. Views that scroll sideways keep scrolling."
+ },
+ {
+  "id": "5729648b",
+  "key": "Videoları sessiz başlat",
+  "tr": "Videoları sessiz başlat",
+  "en": "Start videos muted"
+ },
+ {
+  "id": "e53e3fa9",
+  "key": "Önizlemede video seçildiğinde ses kapalı başlar; oynatma denetiminden açabilirsiniz",
+  "tr": "Önizlemede video seçildiğinde ses kapalı başlar; oynatma denetiminden açabilirsiniz",
+  "en": "Videos start without sound when selected in preview; you can turn sound on in the playback controls"
+ },
+ {
+  "id": "5be68773",
+  "key": "Windows'un hızlı ayarları için düğme",
+  "tr": "Windows'un hızlı ayarları için düğme",
+  "en": "Button for Windows' quick settings"
+ },
+ {
+  "id": "60996ad2",
+  "key": "rustyfiles denetim merkezinin alt satırına Windows'un kendi hızlı ayarlarını açan bir düğme ekler. Win+A ve Dock'taki simgeler yine rustyfiles'ın panelini açar.",
+  "tr": "rustyfiles denetim merkezinin alt satırına Windows'un kendi hızlı ayarlarını açan bir düğme ekler. Win+A ve Dock'taki simgeler yine rustyfiles'ın panelini açar.",
+  "en": "Adds a button to the bottom row of the rustyfiles control centre that opens Windows' own quick settings. Win+A and the dock's symbols still open the rustyfiles panel."
+ },
+ {
+  "id": "ef7b64cb",
+  "key": "Windows hızlı ayarları",
+  "tr": "Windows hızlı ayarları",
+  "en": "Windows quick settings"
+ },
+ {
+  "id": "5d3f4e5b",
+  "key": "Erişimi aç",
+  "tr": "Erişimi aç",
+  "en": "Continue"
+ },
+ {
+  "id": "db18453e",
+  "key": "Bu klasörü açma izniniz yok. Devam ederseniz Windows yönetici izni ister ve hesabınız bu klasörü kalıcı olarak okuyabilir.",
+  "tr": "Bu klasörü açma izniniz yok. Devam ederseniz Windows yönetici izni ister ve hesabınız bu klasörü kalıcı olarak okuyabilir.",
+  "en": "You don't have permission to open this folder. Continue asks Windows for administrator rights and lets your account read this folder from now on."
+ },
+ {
+  "id": "7eade00f",
+  "key": "Bu klasöre erişim verilemedi",
+  "tr": "Bu klasöre erişim verilemedi",
+  "en": "Couldn't give access to this folder"
+ },
+ {
+  "id": "15b51309",
+  "key": "Windows tuşu HyperSearch'ü açsın",
+  "tr": "Windows tuşu HyperSearch'ü açsın",
+  "en": "Windows key opens HyperSearch"
+ },
+ {
+  "id": "16f0d92b",
+  "key": "Windows tuşuna tek başına basmak Başlat yerine HyperSearch'ü açar. Win+E gibi kısayollar aynı kalır. rustyfiles çalışırken geçerlidir; tam ekran bir oyun ya da video öndeyken tuş Windows'undur.",
+  "tr": "Windows tuşuna tek başına basmak Başlat yerine HyperSearch'ü açar. Win+E gibi kısayollar aynı kalır. rustyfiles çalışırken geçerlidir; tam ekran bir oyun ya da video öndeyken tuş Windows'undur.",
+  "en": "Pressing the Windows key on its own opens HyperSearch instead of Start. Shortcuts such as Win+E stay as they are. Works while rustyfiles is running; with a full-screen game or video in front, the key is left to Windows."
+ },
+ {
+  "id": "02d43763",
+  "key": "Ad düzenlenirken ↑ ve ↓ komşu öğenin adına geçer",
+  "tr": "Ad düzenlenirken ↑ ve ↓ komşu öğenin adına geçer",
+  "en": "↑ and ↓ go to the next name while renaming"
+ },
+ {
+  "id": "85c929f4",
+  "key": "↓ yazılan adı uygular ve alttaki öğenin adını düzenlemeye açar, ↑ üsttekinin adını. Öğelerin alt alta durduğu görünümlerde çalışır. Sekme tuşu bunu her zaman yapar.",
+  "tr": "↓ yazılan adı uygular ve alttaki öğenin adını düzenlemeye açar, ↑ üsttekinin adını. Öğelerin alt alta durduğu görünümlerde çalışır. Sekme tuşu bunu her zaman yapar.",
+  "en": "↓ applies the typed name and edits the name of the item below, ↑ the one above. Works in the views that list items one below another. Tab always does this."
+ },
+ {
+  "id": "79a604be",
+  "key": "Komut paleti",
+  "tr": "Komut paleti",
+  "en": "Command palette"
+ },
+ {
+  "id": "809be5de",
+  "key": "DirectLook'ta aç",
+  "tr": "DirectLook'ta aç",
+  "en": "Open in DirectLook"
+ },
+ {
+  "id": "2d72f547",
+  "key": "Sonraki alana geç",
+  "tr": "Sonraki alana geç",
+  "en": "Move to the next area"
+ },
+ {
+  "id": "094f1817",
+  "key": "Önceki alana geç",
+  "tr": "Önceki alana geç",
+  "en": "Move to the previous area"
+ },
+ {
+  "id": "c98f8d9b",
+  "key": "Numaralı sekmeye geç",
+  "tr": "Numaralı sekmeye geç",
+  "en": "Switch to a numbered tab"
+ },
+ {
+  "id": "93e58990",
+  "key": "Listede gezinme",
+  "tr": "Listede gezinme",
+  "en": "Moving in the list"
+ },
+ {
+  "id": "3036fa68",
+  "key": "Seçimi genişletme",
+  "tr": "Seçimi genişletme",
+  "en": "Extending the selection"
+ },
+ {
+  "id": "06aec9d9",
+  "key": "Yerleşim yönü",
+  "tr": "Yerleşim yönü",
+  "en": "Layout direction"
+ },
+ {
+  "id": "2b983aa2",
+  "key": "DOCX şablonu",
+  "tr": "DOCX şablonu",
+  "en": "DOCX template"
+ },
+ {
+  "id": "799c96c0",
+  "key": "DOCX şablonu seç",
+  "tr": "DOCX şablonu seç",
+  "en": "Choose DOCX template"
+ },
+ {
+  "id": "7b783cc7",
+  "key": "Çıkardıktan sonra arşivi Geri Dönüşüm Kutusu'na taşı",
+  "tr": "Çıkardıktan sonra arşivi Geri Dönüşüm Kutusu'na taşı",
+  "en": "Move the archive to the Recycle Bin after extracting"
+ },
+ {
+  "id": "6c1ec1ae",
+  "key": "Yalnızca içindeki her şey çıkarıldıysa. Bir dosya atlandıysa ya da sürücüde Geri Dönüşüm Kutusu yoksa arşiv yerinde kalır",
+  "tr": "Yalnızca içindeki her şey çıkarıldıysa. Bir dosya atlandıysa ya da sürücüde Geri Dönüşüm Kutusu yoksa arşiv yerinde kalır",
+  "en": "Only when everything in it was extracted. The archive stays if a file was skipped or its drive has no Recycle Bin"
+ },
+ {
+  "id": "1b5d2f48",
+  "key": "Arşivleri çift tıklayınca çıkar",
+  "tr": "Arşivleri çift tıklayınca çıkar",
+  "en": "Extract archives on a double click"
+ },
+ {
+  "id": "8e0056a7",
+  "key": "Çift tıklamak ya da Enter arşivi açmak yerine hemen çıkarır, Çıkar'a tıklamak gibi",
+  "tr": "Çift tıklamak ya da Enter arşivi açmak yerine hemen çıkarır, Çıkar'a tıklamak gibi",
+  "en": "A double click or Enter extracts the archive at once instead of opening it, as a click on Extract does"
  }
 ]
