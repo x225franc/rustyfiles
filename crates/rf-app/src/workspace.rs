@@ -8111,8 +8111,8 @@ impl Workspace {
                 .rounded(theme::RADIUS_SM)
                 .hover(|s| s.bg(p.hover))
                 .active(|s| s.bg(p.pressed))
-                .tooltip(|w, cx| crate::preview::clear_of_preview(gpui_kit::component::tooltip::Tooltip::new(crate::i18n::t("Tüm klasör boyutlarını hesapla")).build(w, cx), cx))
-                .child(Icon::new(L::Calculator).size(px(16.)))
+                .tooltip(|_, cx| crate::preview::clear_of_preview(rf_ui::tooltip::text(crate::i18n::t("Tüm klasör boyutlarını hesapla"), cx), cx))
+                .child(Icon::new(L::Ruler).size(px(16.)))
                 .on_click(cx.listener(|this, _, _, cx| this.with_tab(cx, |v, cx| v.measure_all_folders(cx))))
         });
 

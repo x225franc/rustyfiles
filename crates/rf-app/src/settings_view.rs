@@ -5560,7 +5560,7 @@ fn files(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
 
     v.push(card(
         p,
-        L::Calculator,
+        L::Ruler,
         t!("Tüm klasör boyutları için düğme"),
         Some(t!("Komut çubuğuna, listedeki tüm klasörlerin boyutunu hesaplayan bir düğme koyar. Boyutlar kendiliğinden hesaplanırken görünmez.")),
         // (no button while sizes are calculated by themselves: the switch stands off and greyed, and what was chosen is kept
